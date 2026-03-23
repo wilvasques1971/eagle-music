@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eagle Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0f0f13">
+    <!-- PWA iOS Metatags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Eagle Music">
+</head>
+<body>
+    <div id="app" class="glass-bg">
+        <header>
+            <h1>Eagle Music</h1>
+            <label class="btn-import">
+                Adicionar
+                <input type="file" id="fileInput" accept="audio/*" multiple style="display: none;">
+            </label>
+        </header>
+        
+        <main>
+            <ul id="playlist" class="playlist">
+                <li class="empty-state">Nenhuma música carregada.<br>Toque em "Adicionar" para começar.</li>
+            </ul>
+        </main>
+        
+        <div id="player" class="player glass-panel">
+            <div class="track-info">
+                <div class="artwork"></div>
+                <div class="info-text">
+                    <h2 id="trackTitle">Nenhuma faixa</h2>
+                    <p id="trackArtist">---</p>
+                </div>
+            </div>
+            
+            <div class="progress-container" id="progressContainer">
+                <span id="currentTime">0:00</span>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <input type="range" id="seekSlider" min="0" max="100" value="0" step="1">
+                </div>
+                <span id="duration">0:00</span>
+            </div>
+            
+            <div class="controls">
+                <button id="btnPrev" class="control-btn">⏮</button>
+                <button id="btnPlay" class="control-btn play-btn" id="playIcon">▶</button>
+                <button id="btnNext" class="control-btn">⏭</button>
+            </div>
+        </div>
+    </div>
+    
+    <audio id="audioElement"></audio>
+    <script src="main.js" type="module"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW Registered!', reg.scope))
+            .catch(err => console.error('SW Failed!', err));
+        });
+      }
+    </script>
+</body>
+</html>
